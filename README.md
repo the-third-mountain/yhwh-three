@@ -31,3 +31,5 @@ Three keeps its own application state under `state-three` in the YHWH config dir
 The Three UI test runs the **entire default interaction suite** against the Three entry point, including shell synchronization, file editing/saving, tree navigation, settings persistence, plugins, literary worlds, chat success/failure/retry and independent tabs. Additional checks cover bounded canvas size, transparent hit testing, reduced motion, and zero paints after bursts settle. Screenshots go to `var/tmp/yhwh/three/screenshots`.
 
 For source-level tests, set `YHWH_EL_SOURCE` to a built El checkout or place `yhwh-el` on PATH. The UI test needs a display and the El test dependencies.
+
+Three moved here from [the YHWH monolith](https://github.com/yhwhs-sacred-landfill/yhwh-monolith).
