@@ -1,0 +1,7 @@
+node_modules/
+build/
+__pycache__/
+dist/
+*.egg-info/
+
+/.wheel-build.log

@@ -1,0 +1,16 @@
+{
+  "name": "yhwh-three",
+  "productName": "YHWH Three",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A spatial filesystem, editor and shell. No vault required.",
+  "scripts": {
+    "build": "node --check app/renderer.js",
+    "test": "node --test test/*.test.cjs",
+    "test:ui": "node test/ui.cjs",
+    "start": "./bin/yhwh-three"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

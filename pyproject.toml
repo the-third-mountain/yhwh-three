@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yhwh-three"
+version = "0.1.0"
+description = "The spatial YHWH workspace"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["yhwh-el>=0.1.0,<0.2.0"]
+
+[project.scripts]
+yhwh-three = "yhwh_three.launcher:main"
+
+[project.urls]
+source = "https://github.com/the-third-mountain/yhwh-three"
+
+[tool.setuptools]
+packages = ["yhwh_three"]
+package-dir = {yhwh_three = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+yhwh_three = ["app/renderer.js"]
+
+[tool.setuptools.data-files]
+"share/man/man1" = ["share/man/man1/yhwh-three.1"]
