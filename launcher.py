@@ -20,12 +20,14 @@ def main():
     if el is None:
         print("yhwh-three: Install yhwh-el and put it on PATH.", file=sys.stderr)
         return 127
+    env = {**os.environ, "YHWH_THREE_EFFECTS": str(ROOT / "app/renderer.js")}
     if args and not args[0].startswith("-"):
-        args = ["--open", str(Path(args[0]).resolve()), *args[1:]]
-    env = {**os.environ, "YHWH_INTERFACE": "three", "YHWH_THREE_EFFECTS": str(ROOT / "app/renderer.js")}
+        env["YHWH_THREE_OPEN"] = str(Path(args.pop(0)).resolve())
+    else:
+        env.pop("YHWH_THREE_OPEN", None)
     if env.get("YHWH_TAB") and not any(arg == "--tab" or arg.startswith("--tab=") for arg in args):
         args = [*args, "--tab", env["YHWH_TAB"]]
-    os.execve(el, [el, *args], env)
+    os.execve(el, [el, "--three", *args], env)
 
 
 if __name__ == "__main__":
